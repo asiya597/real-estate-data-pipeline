@@ -1,0 +1,13 @@
+real_estate_silver:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: logwhrn-ds16138
+      user: ZAKARIADEV
+      password: MagnusCarlsen0109817er@r
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
+      database: REAL_ESTATE_DB
+      schema: SILVER
+      threads: 1

@@ -1,0 +1,58 @@
+name: "real_estate_data_pipeline"
+version: "1.0.0"
+config-version: 2
+
+# =========================
+# Project settings
+# =========================
+profile: "real_estate_silver"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# =========================
+# Models configuration
+# =========================
+models:
+  real_estate_data_pipeline:
+
+    # Default settings for all models
+    +materialized: view
+    +schema: analytics
+
+    # Bronze layer (raw cleaned data)
+    bronze:
+      +materialized: table
+      +schema: bronze
+
+    # Silver layer (transformed data)
+    silver:
+      +materialized: table
+      +schema: silver
+
+    # Gold layer (business ready data)
+    gold:
+      +materialized: table
+      +schema: gold
+
+# =========================
+# Seeds configuration
+# =========================
+seeds:
+  real_estate_data_pipeline:
+    +schema: seeds
+
+# =========================
+# Tests configuration
+# =========================
+tests:
+  +store_failures: true
